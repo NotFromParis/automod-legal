@@ -90,6 +90,11 @@ def icons():
         f.write(svg_of(mark(96)))
     on_black(32).save(os.path.join(A, "favicon-32.png"), optimize=True)
     on_black(64).save(os.path.join(A, "favicon-64.png"), optimize=True)
+    # Google n'affiche que des icônes de 48 px ou d'un multiple de 48 (48, 96, 144…) : sans elles, il garde l'ancienne
+    for n in (48, 96, 144):
+        on_black(n).save(os.path.join(A, f"favicon-{n}.png"), optimize=True)
+    # /favicon.ico à la racine : demandé par défaut par les navigateurs et les robots
+    on_black(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
     source().crop(LOGO_BOX).resize((192, 192), Image.LANCZOS).save(os.path.join(A, "icon-192.png"), optimize=True)
 
 

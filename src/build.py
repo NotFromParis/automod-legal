@@ -375,8 +375,10 @@ def layout(key: str, lang: str, meta: dict, content: str, css_v: str, extra_head
 <meta property="og:locale" content="{ui['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0912">
+<link rel="icon" href="{asset('favicon-48.png', here)}" sizes="48x48" type="image/png">
+<link rel="icon" href="{asset('favicon-96.png', here)}" sizes="96x96" type="image/png">
+<link rel="icon" href="{asset('favicon-144.png', here)}" sizes="144x144" type="image/png">
 <link rel="icon" href="{asset('favicon-32.png', here)}" sizes="32x32" type="image/png">
-<link rel="icon" href="{asset('favicon-64.png', here)}" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="{asset('icon-192.png', here)}">
 <link rel="preload" href="{asset('fonts/schibsted-grotesk-latin.woff2', here)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('site.css', here)}?v={css_v}">
@@ -571,7 +573,7 @@ def not_found(css_v: str = "") -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>{ui_en['nf_title']} — AI Automod</title>
 <meta name="theme-color" content="#0c0912">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="/assets/site.css?v={css_v}">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png"><link rel="stylesheet" href="/assets/site.css?v={css_v}">
 </head><body><main id="main" class="nf">
 <img src="/assets/logo-mark.png" width="94" height="64" alt="">
 <h1>404</h1><p>{ui_en['nf_text']}<br><span lang="fr">{ui_fr['nf_text']}</span></p>
