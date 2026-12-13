@@ -4,7 +4,8 @@ description: Les commandes de modération d'AI Automod : ban, kick, mute, warn, 
 label: Sanctions et commandes
 -->
 <p class="lead-doc">Toutes les commandes existent en slash (<code>/ban</code>) et avec le préfixe <code>=</code>
-(<code>=ban</code>). Durées : <code>10m</code>, <code>2h</code>, <code>3d</code>, <code>1w</code>.</p>
+(<code>=ban</code>), sauf <code>=unrank</code> et <code>=rank</code> (préfixe seulement). Durées : <code>10m</code>,
+<code>2h</code>, <code>3d</code>, <code>1w</code>.</p>
 
 <h2 id="commandes">Les commandes</h2>
 <table>
@@ -14,10 +15,18 @@ label: Sanctions et commandes
   <tr><td>Rendre muet (28 jours max)</td><td><code>=mute @membre 30m flood</code></td></tr>
   <tr><td>Avertir</td><td><code>=warn @membre langage</code></td></tr>
   <tr><td>Annuler</td><td><code>=unban</code> · <code>=unmute</code> · <code>=pardon</code></td></tr>
+  <tr><td>Retirer ses rôles à permissions, puis les rendre</td><td><code>=unrank @membre abus</code> · <code>=rank @membre</code></td></tr>
   <tr><td>Historique d'un membre</td><td><code>=history @membre</code></td></tr>
   <tr><td>Détail d'une sanction</td><td><code>=case 42</code> · <code>=editcase</code> · <code>=delcase</code></td></tr>
   <tr><td>Outils de salon</td><td><code>=purge 20</code> · <code>=lock</code> · <code>=unlock</code> · <code>=slowmode 30</code></td></tr>
 </table>
+
+<h2 id="unrank">Retirer les permissions d'un membre</h2>
+<p><code>=unrank</code> retire à un membre tous ses rôles qui donnent des permissions : celles du staff Discord
+(administrateur, gérer le serveur ou les rôles, bannir, expulser…) et les rôles staff d'Automod. Ses autres rôles ne
+bougent pas. Les rôles retirés sont gardés, et <code>=rank</code> les lui rend tels quels. <code>=rank</code> ne sert
+pas à promouvoir : sur un membre qui n'a jamais été unrank, il répond une erreur et ne donne rien. Il faut la
+permission Discord <em>Gérer les rôles</em>.</p>
 
 <h2 id="suivi">Cases, logs et lien d'appel</h2>
 <p>Chaque sanction reçoit un <strong>numéro de case</strong>, apparaît dans les logs et le membre reçoit un message

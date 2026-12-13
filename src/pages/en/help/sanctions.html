@@ -4,7 +4,8 @@ description: AI Automod's moderation commands: ban, kick, mute, warn, history, c
 label: Sanctions and commands
 -->
 <p class="lead-doc">Every command works as a slash command (<code>/ban</code>) and with the <code>=</code> prefix
-(<code>=ban</code>). Durations: <code>10m</code>, <code>2h</code>, <code>3d</code>, <code>1w</code>.</p>
+(<code>=ban</code>), except <code>=unrank</code> and <code>=rank</code> (prefix only). Durations: <code>10m</code>,
+<code>2h</code>, <code>3d</code>, <code>1w</code>.</p>
 
 <h2 id="commandes">Commands</h2>
 <table>
@@ -14,10 +15,18 @@ label: Sanctions and commands
   <tr><td>Mute (28 days max)</td><td><code>=mute @member 30m flood</code></td></tr>
   <tr><td>Warn</td><td><code>=warn @member language</code></td></tr>
   <tr><td>Undo</td><td><code>=unban</code> · <code>=unmute</code> · <code>=pardon</code></td></tr>
+  <tr><td>Remove someone's permission roles, then give them back</td><td><code>=unrank @member abuse</code> · <code>=rank @member</code></td></tr>
   <tr><td>A member's history</td><td><code>=history @member</code></td></tr>
   <tr><td>Sanction details</td><td><code>=case 42</code> · <code>=editcase</code> · <code>=delcase</code></td></tr>
   <tr><td>Channel tools</td><td><code>=purge 20</code> · <code>=lock</code> · <code>=unlock</code> · <code>=slowmode 30</code></td></tr>
 </table>
+
+<h2 id="unrank">Removing a member's permissions</h2>
+<p><code>=unrank</code> removes every role that gives a member permissions: Discord staff permissions
+(administrator, manage server or roles, ban, kick…) and Automod's staff roles. Their other roles stay. The removed
+roles are kept, and <code>=rank</code> gives them back exactly as they were. <code>=rank</code> does not promote
+anyone: on a member who was never unranked, it answers with an error and gives nothing. It needs the Discord
+<em>Manage Roles</em> permission.</p>
 
 <h2 id="suivi">Cases, logs and appeal link</h2>
 <p>Every sanction gets a <strong>case number</strong>, shows up in the logs and the member gets a DM, with the
