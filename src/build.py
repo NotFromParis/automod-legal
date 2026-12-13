@@ -42,9 +42,9 @@ PAGES = {"home": "", "help": "help/", **{f"help/{k}": f"help/{k}/" for k in HELP
          "contact": "contact/"}
 ARTICLES = ("terms", "policy", "discord-automod", "features", "contact")
 SPECIAL = {"dash": "dash/", "support": "support/"}             # servis par le Worker (pas par ce site)
-UPDATED = {"terms": {"fr": "Dernière mise à jour : 21 novembre 2026 (version 2026-11-21)",
-                     "en": "Last updated: November 21, 2026 (version 2026-11-21)"},
-           "policy": {"fr": "Dernière mise à jour : 21 novembre 2026", "en": "Last updated: November 21, 2026"},
+UPDATED = {"terms": {"fr": "Dernière mise à jour : 13 décembre 2026 (version 2026-12-13)",
+                     "en": "Last updated: December 13, 2026 (version 2026-12-13)"},
+           "policy": {"fr": "Dernière mise à jour : 13 décembre 2026", "en": "Last updated: December 13, 2026"},
            "discord-automod": {"fr": "Mis à jour le 14 novembre 2026", "en": "Updated November 14, 2026"}}
 
 UI = {
@@ -83,7 +83,9 @@ PLANS = {
             ["Commandes de base (ban, kick, mute, warn…)",
              "Modération auto par règles : insultes, contenu sexuel, données perso, arnaques, spam, mentions, liens",
              "Sujets sensibles : anti-suicide, anti-religion, anti-politique",
-             "Sensibilité standard", "Anti-raid, anti-nuke, anti bot, anti comptes récents",
+             "Sensibilité standard",
+             "IA gratuite (bêta) : une part des messages chaque jour, selon l'activité du serveur",
+             "Anti-raid, anti-nuke, anti bot, anti comptes récents",
              "Œil de Moscou, slowmode automatique, honeypot anti-arnaque",
              "Logs et tableau de bord web", "Bienvenue, rôles, absences, suggestions", "Support standard (24-48 h)"]),
            ("", "Pro", "2,99 €", "pour 30 jours", 2.99,
@@ -91,13 +93,14 @@ PLANS = {
              "Protection critique du serveur", "Convocations", "Smartlog : logs avec boutons d'action",
              "Sanctions groupées", "Nom et image du bot à ton image", "Support prioritaire (12-24 h)"]),
            ("", "Max", "9,99 €", "pour 30 jours", 9.99,
-            ["<strong>Tout le plan Pro</strong>", "Mode IA (bêta) sur les modules de contenu",
+            ["<strong>Tout le plan Pro</strong>", "Mode IA (bêta) dédié au serveur, sans partage",
              "Fait la différence entre humour et insulte", "Moins de faux positifs", "Support personnel"])],
     "en": [("", "Free", "Free", "forever", 0,
             ["Basic commands (ban, kick, mute, warn…)",
              "Rule-based auto-moderation: insults, sexual content, personal data, scams, spam, mentions, links",
              "Sensitive topics: anti-suicide, anti-religion, anti-politics",
-             "Standard sensitivity", "Anti-raid, anti-nuke, anti bot, anti new accounts",
+             "Standard sensitivity", "Free AI (beta): a share of messages each day, based on server activity",
+             "Anti-raid, anti-nuke, anti bot, anti new accounts",
              "Moscow Eye, auto slowmode, anti-scam honeypot",
              "Logs and web dashboard", "Welcome, roles, absences, suggestions", "Standard support (24-48 h)"]),
            ("", "Pro", "€2.99", "for 30 days", 2.99,
@@ -105,7 +108,7 @@ PLANS = {
              "Critical server protection", "Convocations", "Smartlog: logs with action buttons",
              "Bulk sanctions", "Your own bot name and picture", "Priority support (12-24 h)"]),
            ("", "Max", "€9.99", "for 30 days", 9.99,
-            ["<strong>Everything in Pro</strong>", "AI mode (beta) on content modules",
+            ["<strong>Everything in Pro</strong>", "Dedicated AI mode (beta), not shared",
              "Tells a joke from an insult", "Fewer false positives", "Personal support"])],
 }
 PLANS_NOTE = {"fr": "Sans renouvellement automatique : un rappel arrive avant la fin. Paiement par carte sur la page "
@@ -123,13 +126,14 @@ FAQ = {
             "n'est puni."),
            ("Existe-t-il un bot de modération IA gratuit pour Discord ?",
             "AI Automod s'ajoute gratuitement : le plan Free comprend la modération automatique par règles, la "
-            "protection anti-raid et anti-nuke, les logs et le tableau de bord. Le mode IA est inclus dans le plan "
-            "Max (9,99 € pour 30 jours), ou utilisable avec ta propre clé d'IA."),
+            "protection anti-raid et anti-nuke, les logs et le tableau de bord. Sans abonnement, l'IA gratuite (bêta) "
+            "analyse chaque jour une part des messages, selon l'activité du serveur. Le plan Max (9,99 € pour 30 "
+            "jours) donne une IA dédiée au serveur, et ta propre clé d'IA marche aussi."),
            ("Automod est-il gratuit ?",
             "Oui. Le plan Free comprend les commandes de base, toute la modération automatique par règles (insultes, "
             "contenu sexuel, données perso, arnaques, spam…), l'anti-raid, l'anti-nuke, les logs et le tableau de bord, "
             "sans limite de temps. Pro (2,99 €) ajoute la sensibilité réglable, le captcha, la protection critique du "
-            "serveur, Smartlog, les convocations et le nom et l'image du bot personnalisés ; Max (9,99 €) ajoute l'IA. 30 jours, sans renouvellement "
+            "serveur, Smartlog, les convocations et le nom et l'image du bot personnalisés ; Max (9,99 €) ajoute l'IA dédiée (l'IA gratuite analyse une part des messages chaque jour). 30 jours, sans renouvellement "
             "automatique."),
            ("Comment l'IA fait-elle la différence entre une blague et une insulte ?",
             "Pour chaque message, l'IA donne la catégorie (insulte, contenu sexuel, données perso, arnaque), la gravité "
@@ -165,13 +169,15 @@ FAQ = {
             "and when in doubt nobody is punished."),
            ("Is there a free AI moderation bot for Discord?",
             "AI Automod is free to add: the Free plan includes rule-based automatic moderation, anti-raid and "
-            "anti-nuke protection, logs and the web dashboard. AI mode is included in the Max plan (€9.99 for 30 "
-            "days), or works with your own AI key."),
+            "anti-nuke protection, logs and the web dashboard. Without a subscription, the free AI (beta) analyses a "
+            "share of messages each day, based on server activity. The Max plan (€9.99 for 30 days) gives the server "
+            "a dedicated AI, and your own AI key works too."),
            ("Is Automod free?",
             "Yes. The Free plan includes basic commands, all rule-based automatic moderation (insults, sexual content, "
             "personal data, scams, spam…), anti-raid, anti-nuke, logs and the web dashboard, with no time limit. Pro "
             "(€2.99) adds adjustable sensitivity, captcha, critical server protection, Smartlog, convocations and a custom bot name and picture; Max "
-            "(€9.99) adds AI. 30 days, no automatic renewal."),
+            "(€9.99) adds dedicated AI (the free AI analyses a share of messages each day). 30 days, no automatic "
+            "renewal."),
            ("How does the AI tell a joke from an insult?",
             "For each message, the AI gives the category (insult, sexual content, personal data, scam), the severity "
             "and the tone: joke or serious. Banter between friends with “lol” or 😂 counts one level lower than a real "

@@ -46,7 +46,7 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page narrow doc"><h1>Terms of Service</h1><p class="updated">Last updated: November 21, 2026 (version 2026-11-21)</p>
+<div class="wrap page narrow doc"><h1>Terms of Service</h1><p class="updated">Last updated: December 13, 2026 (version 2026-12-13)</p>
 <h2>1. The service</h2>
 <p>Automod (“the bot”) is a Discord moderation bot developed by NotFromParis (“the developer”). It provides manual
 moderation (bans, timeouts, warnings…), automated moderation (anti-spam, anti-raid, link filtering, content filters,
@@ -73,7 +73,7 @@ server's moderation.</p>
 <h2>5. Automated moderation and artificial intelligence</h2>
 <h3>5.1 What Automod's AI is</h3>
 <p>AI mode sends the text of the relevant messages to an artificial intelligence model provided by a third party
-(currently Mistral AI, or the provider a server picks with its own key). The model produces a <strong>statistical
+(currently Mistral AI for the Max plan, Cloudflare for the free AI, or the provider a server picks with its own key). The model produces a <strong>statistical
 estimate</strong> (category, severity, tone), not a human decision. It can be wrong: misread humour, irony, slang, a
 language or a context, let a harmful message through (false negative) or flag a harmless one (false positive). The
 same message may be judged differently from one time to the next, and the model's behaviour may change over time,
@@ -99,6 +99,9 @@ be detected, nor that no harmless message will be sanctioned. Automated moderati
   <li>The AI depends on third-party providers: outages, rate limits, price or terms changes. Each server has a
   <strong>daily quota</strong> of AI requests. When the AI is unavailable or the quota is reached, rule-based detection
   takes over automatically.</li>
+  <li>Without the Max plan, the <strong>free AI</strong> relies on a provider's free daily quota, shared between
+  servers: each server's share depends on its activity and may be zero on some days. It comes with no guarantee and may
+  be reduced or stopped at any time.</li>
   <li>The developer may limit or suspend the AI on one server or on all of them (abuse, abnormal cost, security
   incident, provider failure, legal obligation).</li>
 </ul>

@@ -46,7 +46,7 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page narrow doc"><h1>Privacy Policy</h1><p class="updated">Last updated: November 21, 2026</p>
+<div class="wrap page narrow doc"><h1>Privacy Policy</h1><p class="updated">Last updated: December 13, 2026</p>
 <div class="box">
 <p><strong>In short:</strong> Automod never sells data. It processes messages to moderate the servers that added it,
 keeps each server's sanction history and settings, and only sends message content to an AI if the server enabled the
@@ -105,7 +105,12 @@ AI mode. You can ask for your data to be deleted at any time.</p>
   detection in later updates. Mentions and IDs are removed from the text; neither the author's username nor ID is kept,
   and the server is replaced by a one-way fingerprint. For an image taken for a scam, its thumbnail (256 pixels wide)
   is kept with the message. To be able to find it, what Automod analysed stays in memory for 24 h after a detection,
-  without being written anywhere unless someone pardons.</li>
+  without being written anywhere unless someone pardons. The developer can also pardon a detection from their Creator
+  page.</li>
+  <li><strong>Learned patterns</strong>: each pardon, and each automatic sanction confirmed by the staff, teaches the
+  bot patterns so it does not make the same mistake again: a one-way fingerprint of the message, the flagged word, its
+  neighbouring words and word pairs, with no author. They apply on the server concerned, on the others once found on
+  at least three servers, and everywhere for the developer's pardons.</li>
   <li><strong>Joins and leaves</strong>: used for logs, anti-raid (account age) and the server's welcome/goodbye messages.</li>
   <li><strong>Subscriptions</strong>: server ID, plan, subscription status and end date, Stripe customer and
   subscription IDs, SumUp payment ID (or Discord entitlement), Discord ID of the subscriber and proof of acceptance of the
@@ -124,13 +129,22 @@ cookie) and deleted on logout or when the session expires. One strictly
 </ul>
 
 <h2>3. Artificial intelligence</h2>
-<p>Only if the server has the Max plan <strong>and</strong> enabled the AI mode for a module: the analysed message, up to
-three previous messages from the same author in the channel and the message it replies to are sent to
-<a href="https://mistral.ai/terms#privacy-policy">Mistral AI</a> (France, EU), which only returns a verdict. Automod keeps
-that verdict in memory for at most 10 minutes and uses it for nothing else.</p>
+<p>Only if the server enabled the AI mode for a module: the analysed message, up to three previous messages from the
+same author in the channel and the message it replies to are sent to an AI model, which only returns a verdict. Automod
+keeps that verdict in memory for at most 10 minutes and uses it for nothing else. The model is provided by:</p>
+<ul>
+  <li>Max plan: <a href="https://mistral.ai/terms#privacy-policy">Mistral AI</a> (France, EU);</li>
+  <li>without the Max plan (free AI, beta): <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (Workers
+  AI), which runs a Mistral AI model on its global network. Cloudflare, Inc. is a US company: these transfers outside
+  the EU are covered by the EU-U.S. Data Privacy Framework and the European Commission's standard contractual
+  clauses;</li>
+  <li>with the server's own AI key: the provider the server chose (see below).</li>
+</ul>
+<p>To share the free daily quota between servers, Automod counts the messages of each server that uses the free AI, per
+day and per hour: numbers only, with no content or author.</p>
 <p>Server AI key (dashboard → Developer): a server can plug in its own key from an AI provider (for example Mistral
 AI, Anthropic, OpenAI, Google…). The same data as above is then sent to <strong>that provider</strong>, chosen by the server
-and bound by its own terms, instead of Mistral AI. The key is encrypted before being stored, never shown again (only its
+and bound by its own terms, instead of Mistral AI or Cloudflare. The key is encrypted before being stored, never shown again (only its
 last 4 characters) nor written to logs, and deleted as soon as the server removes it.</p>
 
 <h2>4. Purposes and legal basis</h2>
@@ -140,7 +154,7 @@ messages (legitimate interest of servers and their members: fewer unfair sanctio
 
 <h2>5. Retention</h2>
 <p>Settings, sanctions and moderation tracking: as long as Automod is on the server, or until deletion is requested.
-Anti-spam technical data: a few minutes, in memory only. AI verdicts: at most 10 minutes, in memory only. Sensitive topics counters: 7 days. What Automod analysed during a detection: 24 h, in memory only.
+Anti-spam technical data: a few minutes, in memory only. AI verdicts: at most 10 minutes, in memory only. Free AI counters (numbers of messages per day and per hour, with no content): 28 days. Learned patterns: their weight halves every 90 days; 6,000 patterns at most, the oldest removed first. Sensitive topics counters: 7 days. What Automod analysed during a detection: 24 h, in memory only.
 Pardoned messages: at most 180 days. Anti Alt
 Accounts fingerprints: 180 days after a ban, 14 days after a kick, up to 24 h after a timeout ends; deleted as soon as
 the member is unbanned. AI Automod network: 14 days for a scam (often a hacked account, later recovered), 30 days
@@ -151,7 +165,7 @@ page; a request can be deleted on request.</p>
 <h2>6. Sharing</h2>
 <p>Data is never sold, rented or used for advertising. It is only shared with providers required to run the service:
 Discord, the bot's hosting provider (EU), Mistral AI or the AI provider chosen by the server (AI mode), Stripe and SumUp (payments), Cloudflare (secure
-delivery of the web dashboard). Moderation logs are posted in the
+delivery of the web dashboard and free AI, see § 3). Moderation logs are posted in the
 server's own channels.</p>
 
 <h2>7. Direct messages</h2>
