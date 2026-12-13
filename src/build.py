@@ -375,7 +375,8 @@ def layout(key: str, lang: str, meta: dict, content: str, css_v: str, extra_head
 <meta property="og:locale" content="{ui['locale']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0912">
-<link rel="icon" href="{asset('logo.svg', here)}" type="image/svg+xml">
+<link rel="icon" href="{asset('favicon-32.png', here)}" sizes="32x32" type="image/png">
+<link rel="icon" href="{asset('favicon-64.png', here)}" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="{asset('icon-192.png', here)}">
 <link rel="preload" href="{asset('fonts/schibsted-grotesk-latin.woff2', here)}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset('site.css', here)}?v={css_v}">
@@ -386,7 +387,7 @@ def layout(key: str, lang: str, meta: dict, content: str, css_v: str, extra_head
 <a class="skip" href="#main">{esc(ui['skip'])}</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{esc(link('home', lang, here))}"><img src="{asset('logo.svg', here)}" width="28" height="28" alt=""><span>{BRAND}</span></a>
+    <a class="brand" href="{esc(link('home', lang, here))}"><img src="{asset('logo-mark.png', here)}" width="41" height="28" alt=""><span>{BRAND}</span></a>
     <nav class="menu" aria-label="Menu">{nav}</nav>
     <div class="acts">
       <a class="lang" href="{esc(link(key, other, here))}" hreflang="{other}" lang="{other}" title="{esc(ui['other'])}">{ui['other_short']}</a>
@@ -399,7 +400,7 @@ def layout(key: str, lang: str, meta: dict, content: str, css_v: str, extra_head
 </main>
 <footer class="foot">
   <div class="wrap cols">
-    <div class="fbrand"><a class="brand" href="{esc(link('home', lang, here))}"><img src="{asset('logo.svg', here)}" width="28" height="28" alt=""><span>{BRAND}</span></a>
+    <div class="fbrand"><a class="brand" href="{esc(link('home', lang, here))}"><img src="{asset('logo-mark.png', here)}" width="41" height="28" alt=""><span>{BRAND}</span></a>
       <p>{esc(ui['disclaimer'])}</p></div>
     {foot}
   </div>
@@ -570,9 +571,9 @@ def not_found(css_v: str = "") -> str:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>{ui_en['nf_title']} — AI Automod</title>
 <meta name="theme-color" content="#0c0912">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={css_v}">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="/assets/site.css?v={css_v}">
 </head><body><main id="main" class="nf">
-<img src="/assets/logo.svg" width="64" height="64" alt="">
+<img src="/assets/logo-mark.png" width="94" height="64" alt="">
 <h1>404</h1><p>{ui_en['nf_text']}<br><span lang="fr">{ui_fr['nf_text']}</span></p>
 <p class="ctas"><a class="btn" href="/">{ui_en['nf_home']}</a> <a class="btn btn-ghost" href="/fr/" lang="fr">{ui_fr['nf_home']}</a></p>
 </main></body></html>

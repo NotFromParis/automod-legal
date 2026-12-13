@@ -1,12 +1,23 @@
-"""Images du site : icône 192 px (même bouclier que logo.svg) et aperçus de partage og-fr.png / og-en.png (1200×630).
+"""Images du site, toutes tirées du vrai logo (src/logo-source.png, 2000 × 2000 sur fond noir) :
+- assets/logo-mark.png : les lettres « AI » seules, fond transparent (en-tête, pied de page, page 404) ;
+- assets/logo.svg : la même chose en SVG (anciennes pages encore en cache) ;
+- assets/favicon-32.png / favicon-64.png : les lettres sur fond noir (onglet du navigateur) ;
+- assets/icon-192.png : le logo complet (raccourci sur téléphone, logo pour Google) ;
+- assets/og-fr.png / og-en.png : aperçus de partage 1200 × 630.
 Usage : python src/make_images.py"""
+import base64
+import io
 import os
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "assets")
+SOURCE = os.path.join(ROOT, "src", "logo-source.png")
 FONTS = r"C:\Windows\Fonts"
+MARK_BOX = (372, 505, 1586, 1330)          # lettres « AI » et leur halo, sans le trait ni « AUTOMOD »
+LOGO_BOX = (300, 330, 1700, 1650)          # lettres + trait + « AUTOMOD » + le début des circuits
 
 
 def font(name, size):
@@ -15,93 +26,102 @@ def font(name, size):
 
 def gradient(w, h, stops, horizontal=True):
     """Dégradé linéaire entre plusieurs couleurs (stops = [(pos 0-1, (r, g, b)), …])."""
-    img = Image.new("RGB", (w, h))
-    px = img.load()
     n = w if horizontal else h
-    line = []
-    for i in range(n):
-        t = i / max(1, n - 1)
-        for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
-            if p0 <= t <= p1:
-                k = (t - p0) / max(1e-9, p1 - p0)
-                line.append(tuple(int(c0[j] + (c1[j] - c0[j]) * k) for j in range(3)))
-                break
-    for x in range(w):
-        for y in range(h):
-            px[x, y] = line[x if horizontal else y]
-    return img
+    t = np.linspace(0, 1, n)
+    line = np.zeros((n, 3))
+    for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+        m = (t >= p0) & (t <= p1)
+        k = ((t[m] - p0) / max(1e-9, p1 - p0))[:, None]
+        line[m] = np.array(c0) + (np.array(c1) - np.array(c0)) * k
+    arr = np.repeat(line[None, :, :], h, 0) if horizontal else np.repeat(line[:, None, :], w, 1)
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
 
 
 GRAD = [(0, (143, 140, 240)), (.55, (228, 132, 200)), (1, (244, 183, 173))]
 
 
-def bezier(p0, p1, p2, p3, n=24):
-    out = []
-    for i in range(n + 1):
-        t = i / n
-        a, b, c, d = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3
-        out.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
-    return out
+def unblack(img: Image.Image, drop_circuits: bool) -> Image.Image:
+    """Le logo est dessiné sur du noir : on retrouve chaque couleur et sa transparence (le halo reste un halo).
+    `drop_circuits` : retire les lignes de circuit (gris très sombre), illisibles en petit."""
+    a = np.asarray(img.convert("RGB")).astype(np.float64)
+    mx = a.max(2)
+    alpha = mx / 255
+    rgb = np.where(mx[..., None] > 0, a * 255 / np.maximum(mx, 1)[..., None], 0)
+    if drop_circuits:
+        sat = mx - a.min(2)
+        alpha = np.where((mx <= 26) & (sat < 22), 0, alpha)
+    out = np.dstack([rgb, alpha * 255]).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
-def shield(size):
-    """Le bouclier de logo.svg (viewBox 64), dessiné en 4× puis réduit pour l'anticrénelage."""
-    s = size * 4 / 64
-    pts = [(32, 4), (8, 13), (8, 30)] + bezier((8, 30), (8, 44.5), (18.2, 56.6), (32, 60)) \
-        + bezier((32, 60), (45.8, 56.6), (56, 44.5), (56, 30)) + [(56, 13)]
-    big = size * 4
-    mask = Image.new("L", (big, big), 0)
-    ImageDraw.Draw(mask).polygon([(x * s, y * s) for x, y in pts], fill=255)
-    fill = gradient(big, big, GRAD)
-    img = Image.new("RGBA", (big, big), (0, 0, 0, 0))
-    img.paste(fill, (0, 0), mask)
-    d = ImageDraw.Draw(img)
-    check = [(22 * s, 32 * s), (29 * s, 39 * s), (43 * s, 24 * s)]
-    w = int(5 * s)
-    d.line(check, fill=(27, 12, 46, 255), width=w, joint="curve")
-    for x, y in (check[0], check[-1]):
-        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=(27, 12, 46, 255))
-    return img.resize((size, size), Image.LANCZOS)
+def source() -> Image.Image:
+    return Image.open(SOURCE).convert("RGB")
 
 
-def icon():
-    bg = Image.new("RGBA", (192, 192), (11, 6, 18, 255))
-    sh = shield(150)
-    bg.alpha_composite(sh, (21, 21))
-    bg.convert("RGB").save(os.path.join(A, "icon-192.png"), optimize=True)
+def mark(height: int) -> Image.Image:
+    """Lettres « AI » seules, fond transparent, à la hauteur voulue."""
+    m = unblack(source().crop(MARK_BOX), drop_circuits=True)
+    w = round(m.width * height / m.height)
+    return m.resize((w, height), Image.LANCZOS)
+
+
+def on_black(size: int, fill: float = .86) -> Image.Image:
+    """Les lettres centrées sur un carré noir (icône d'onglet)."""
+    bg = Image.new("RGBA", (size, size), (0, 0, 0, 255))
+    m = unblack(source().crop(MARK_BOX), drop_circuits=True)
+    w = round(size * fill)
+    h = round(m.height * w / m.width)
+    bg.alpha_composite(m.resize((w, h), Image.LANCZOS), ((size - w) // 2, (size - h) // 2))
+    return bg.convert("RGB")
+
+
+def svg_of(img: Image.Image) -> str:
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    data = base64.b64encode(buf.getvalue()).decode()
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'viewBox="0 0 {img.width} {img.height}"><image width="{img.width}" height="{img.height}" '
+            f'href="data:image/png;base64,{data}" xlink:href="data:image/png;base64,{data}"/></svg>')
+
+
+def icons():
+    mark(96).save(os.path.join(A, "logo-mark.png"), optimize=True)
+    with open(os.path.join(A, "logo.svg"), "w", encoding="utf-8") as f:
+        f.write(svg_of(mark(96)))
+    on_black(32).save(os.path.join(A, "favicon-32.png"), optimize=True)
+    on_black(64).save(os.path.join(A, "favicon-64.png"), optimize=True)
+    source().crop(LOGO_BOX).resize((192, 192), Image.LANCZOS).save(os.path.join(A, "icon-192.png"), optimize=True)
 
 
 def og(lang):
     W, H = 1200, 630
     img = gradient(W, H, [(0, (22, 10, 36)), (1, (11, 6, 18))], horizontal=False).convert("RGBA")
-    banner = Image.open(os.path.join(A, "banner.jpg")).convert("RGB")
-    if lang == "en":                       # remplace « MODÉRATION AUTOMATIQUE » par la version anglaise
-        px = banner.load()
-        for y in range(150, 188):
-            for x in range(40, 372):
-                px[x, y] = px[388, y]
-        ImageDraw.Draw(banner).text((52, 158), "AUTOMATIC MODERATION", font=font("bahnschrift.ttf", 20),
-                                    fill=(236, 230, 245))
-    img.paste(banner, (0, 0))
+    # Le logo complet à droite (circuits gardés, très discrets sur le fond)
+    logo = unblack(source().crop(LOGO_BOX), drop_circuits=False).resize((470, 470), Image.LANCZOS)
+    img.alpha_composite(logo, (W - 470 - 30, (H - 470) // 2))
     d = ImageDraw.Draw(img)
-    lines = {"fr": ["Le bot de modération Discord qui fait", "la différence entre une vanne et une insulte"],
-             "en": ["The Discord moderation bot that knows", "a joke from an insult"]}[lang]
-    f1 = font("segoeuib.ttf", 46)
-    d.text((60, 338), lines[0], font=f1, fill=(255, 255, 255))
-    # 2e ligne en dégradé (texte → masque)
-    mask = Image.new("L", (W, 70), 0)
-    ImageDraw.Draw(mask).text((60, 0), lines[1], font=f1, fill=255)
-    img.paste(gradient(W, 70, GRAD), (0, 398), mask)
-    tags = {"fr": "Anti-raid · Anti-nuke · Captcha · IA · Logs · Gratuit", "en": "Anti-raid · Anti-nuke · Captcha · AI · Logs · Free"}
-    d.text((60, 490), tags[lang], font=font("segoeui.ttf", 28), fill=(169, 155, 189))
-    d.text((60, 552), "aiautomod.com", font=font("segoeuib.ttf", 30), fill=(228, 132, 200))
-    sh = shield(64)
-    img.alpha_composite(sh, (W - 60 - 64, 540))
+    lines = {"fr": ["Le bot de modération", "Discord qui fait la", "différence entre une", "vanne et une insulte"],
+             "en": ["The Discord", "moderation bot that", "knows a joke", "from an insult"]}[lang]
+    f1 = font("segoeuib.ttf", 52)
+    y = 92
+    for i, line in enumerate(lines):
+        if i < 2:
+            d.text((60, y), line, font=f1, fill=(255, 255, 255))
+        else:                                  # fin de la phrase en dégradé (texte → masque)
+            mask = Image.new("L", (W, 70), 0)
+            ImageDraw.Draw(mask).text((60, 0), line, font=f1, fill=255)
+            img.paste(gradient(W, 70, GRAD), (0, y), mask)
+        y += 66
+    tags = {"fr": ["Anti-raid · Anti-nuke · Captcha", "IA · Logs · Gratuit"],
+            "en": ["Anti-raid · Anti-nuke · Captcha", "AI · Logs · Free"]}[lang]
+    for i, t in enumerate(tags):
+        d.text((60, 392 + i * 38), t, font=font("segoeui.ttf", 28), fill=(169, 155, 189))
+    d.text((60, 520), "aiautomod.com", font=font("segoeuib.ttf", 30), fill=(228, 132, 200))
     img.convert("RGB").save(os.path.join(A, f"og-{lang}.png"), optimize=True)
 
 
 if __name__ == "__main__":
-    icon()
+    icons()
     og("fr")
     og("en")
-    print("icon-192.png, og-fr.png, og-en.png")
+    print("logo-mark.png, logo.svg, favicon-32.png, favicon-64.png, icon-192.png, og-fr.png, og-en.png")
