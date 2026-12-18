@@ -1,4 +1,6 @@
-"""Images du site, toutes tirées du vrai logo (src/logo-source.png, 2000 × 2000 sur fond noir) :
+"""Images du site, toutes tirées du vrai logo (src/logo-source.png, 2000 × 2000 sur fond noir ; « VI » remonté de
+60 px au-dessus du trait par src/raise_vi.py, l'original est src/logo-source-original.png) :
+- assets/bot-icon.png : le logo complet en 256 px (avatar du bot sur l'accueil) ;
 - assets/logo-mark.png : les lettres « AI » seules, fond transparent (en-tête, pied de page, page 404) ;
 - assets/logo.svg : la même chose en SVG (anciennes pages encore en cache) ;
 - assets/favicon-32.png / favicon-64.png : les lettres sur fond noir (onglet du navigateur) ;
@@ -16,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "assets")
 SOURCE = os.path.join(ROOT, "src", "logo-source.png")
 FONTS = r"C:\Windows\Fonts"
-MARK_BOX = (372, 505, 1586, 1330)          # lettres « AI » et leur halo, sans le trait ni « AUTOMOD »
+MARK_BOX = (372, 445, 1586, 1270)          # lettres « AI » et leur halo, sans le trait ni « AUTOMOD »
 LOGO_BOX = (300, 330, 1700, 1650)          # lettres + trait + « AUTOMOD » + le début des circuits
 
 
@@ -96,6 +98,7 @@ def icons():
     # /favicon.ico à la racine : demandé par défaut par les navigateurs et les robots
     on_black(256).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
     source().crop(LOGO_BOX).resize((192, 192), Image.LANCZOS).save(os.path.join(A, "icon-192.png"), optimize=True)
+    source().resize((256, 256), Image.LANCZOS).save(os.path.join(A, "bot-icon.png"), optimize=True)
 
 
 def og(lang):
