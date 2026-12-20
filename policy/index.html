@@ -157,8 +157,11 @@ messages (legitimate interest of servers and their members: fewer unfair sanctio
 Anti-spam technical data: a few minutes, in memory only. AI verdicts: at most 10 minutes, in memory only. Free AI counters (numbers of messages per day and per hour, with no content): 28 days. Learned patterns: their weight halves every 90 days; 6,000 patterns at most, the oldest removed first. Sensitive topics counters: 7 days. What Automod analysed during a detection: 24 h, in memory only.
 Pardoned messages: at most 180 days. Anti Alt
 Accounts fingerprints: 180 days after a ban, 14 days after a kick, up to 24 h after a timeout ends; deleted as soon as
-the member is unbanned. AI Automod network: 14 days for a scam (often a hacked account, later recovered), 30 days
-for joining during a raid, 90 days for raid messages, 180 days for anti-nuke and alt accounts. Ended
+the member is unbanned. AI Automod network: facts are kept for as long as AI Automod runs (60,000 accounts at most:
+beyond that, the oldest are removed). A fact only counts for a limited time: 14 days for a scam (often a hacked
+account, later recovered), 30 days for joining during a raid, 90 days for raid messages, 180 days for anti-nuke and
+alt accounts; once older, it no longer triggers an alert or a hint. Reports from a server that turns the network off
+are deleted. Ended
 subscriptions: removed about 45 days after they end. Help form requests: the 300 most recent are kept in the Creator
 page; a request can be deleted on request.</p>
 
