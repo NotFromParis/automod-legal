@@ -39,13 +39,14 @@ HELP = ["setup", "controls", "protection", "ai", "sanctions", "community", "perm
 # Pages : clé → chemin anglais (le chemin français est préfixé par fr/)
 PAGES = {"home": "", "help": "help/", **{f"help/{k}": f"help/{k}/" for k in HELP}, "terms": "terms/",
          "policy": "policy/", "discord-automod": "discord-automod/", "features": "features/",
-         "contact": "contact/"}
-ARTICLES = ("terms", "policy", "discord-automod", "features", "contact")
+         "contact": "contact/", "ai-moderation-bot": "ai-moderation-bot/", "changelog": "changelog/"}
+ARTICLES = ("terms", "policy", "discord-automod", "features", "contact", "ai-moderation-bot", "changelog")
 SPECIAL = {"dash": "dash/", "support": "support/"}             # servis par le Worker (pas par ce site)
 UPDATED = {"terms": {"fr": "Dernière mise à jour : 13 décembre 2026 (version 2026-12-13)",
                      "en": "Last updated: December 13, 2026 (version 2026-12-13)"},
            "policy": {"fr": "Dernière mise à jour : 13 décembre 2026", "en": "Last updated: December 13, 2026"},
-           "discord-automod": {"fr": "Mis à jour le 14 novembre 2026", "en": "Updated November 14, 2026"}}
+           "discord-automod": {"fr": "Mis à jour le 31 décembre 2026", "en": "Updated December 31, 2026"},
+           "ai-moderation-bot": {"fr": "Mis à jour le 31 décembre 2026", "en": "Updated December 31, 2026"}}
 
 UI = {
     "fr": {"nav": [("features", "Fonctions"), ("help", "Aide"), ("help/ai", "IA"), ("help/plans", "Offres"),
@@ -55,7 +56,8 @@ UI = {
            "foot": [("Produit", [("features", "Fonctions phares"), ("help/plans", "Offres"),
                                  ("help/referral", "Parrainage"), ("dash", "Tableau de bord"),
                                  ("invite", "Ajouter à Discord"), (TOPGG, "Voter sur top.gg"),
-                                 ("discord-automod", "AI Automod ou AutoMod de Discord ?")]),
+                                 ("discord-automod", "AI Automod ou AutoMod de Discord ?"),
+                                 ("ai-moderation-bot", "Comparatif des bots IA"), ("changelog", "Nouveautés")]),
                     ("Aide", [("help", "Mode d'emploi"), ("help/ai", "L'IA d'AI Automod"), ("contact", "Demander de l'aide"),
                               ("support", "Serveur support")]),
                     ("Légal", [("terms", "Conditions d'utilisation"), ("policy", "Confidentialité")])],
@@ -69,7 +71,8 @@ UI = {
            "foot": [("Product", [("features", "Signature features"), ("help/plans", "Pricing"),
                                  ("help/referral", "Referrals"), ("dash", "Dashboard"),
                                  ("invite", "Add to Discord"), (TOPGG, "Vote on top.gg"),
-                                 ("discord-automod", "AI Automod vs Discord AutoMod")]),
+                                 ("discord-automod", "AI Automod vs Discord AutoMod"),
+                                 ("ai-moderation-bot", "AI moderation bots compared"), ("changelog", "What's new")]),
                     ("Help", [("help", "User guide"), ("help/ai", "AI Automod's AI"), ("contact", "Get help"),
                               ("support", "Support server")]),
                     ("Legal", [("terms", "Terms of Service"), ("policy", "Privacy Policy")])],
@@ -144,7 +147,7 @@ FAQ = {
             "les salons de logs, détecte les rôles du staff et active les protections recommandées en un clic."),
            ("Quelle différence avec l'AutoMod intégré à Discord ?",
             "AutoMod, l'outil de Discord, bloque des mots-clés et du spam avant publication, avec des listes toutes "
-            "prêtes en anglais. AI Automod est un bot indépendant qui ajoute la modération en français, la "
+            "prêtes en anglais. AI Automod est un bot indépendant qui ajoute la détection en 23 langues, la "
             "compréhension du ton par IA, les sanctions avec historique, l'anti-raid, l'anti-nuke, le captcha et les "
             "logs. Les deux peuvent tourner ensemble."),
            ("Que fait AI Automod que les autres automods ne font pas ?",
@@ -187,7 +190,7 @@ FAQ = {
             "channels, detects staff roles and turns on the recommended protections in one click."),
            ("What's the difference with Discord's built-in AutoMod?",
             "AutoMod, Discord's tool, blocks keywords and spam before they are posted, with ready-made lists in "
-            "English. AI Automod is an independent bot that adds French moderation, AI tone understanding, sanctions "
+            "English. AI Automod is an independent bot that adds detection in 23 languages, AI tone understanding, sanctions "
             "with history, anti-raid, anti-nuke, captcha and logs. Both can run together."),
            ("What does AI Automod do that other automods don't?",
             "Five features: an AI that understands tone (a joke passes, a real attack is removed), convocations "
@@ -450,7 +453,7 @@ def simple_page(key: str, lang: str, meta: dict, body: str) -> str:
     crumbs = (f'<nav class="crumbs" aria-label="{esc(ui["crumbs"])}"><a href="{esc(link("home", lang, here))}">'
               f'{esc(ui["home"])}</a>{icon("chev", "ico sep")}<span aria-current="page">'
               f'{esc(meta.get("label", meta["title"]))}</span></nav>'
-              if key in ("discord-automod", "features", "contact") else "")
+              if key in ARTICLES and key not in ("terms", "policy") else "")
     return (f'<div class="wrap page narrow doc">{crumbs}<h1>{esc(meta.get("h1", meta["title"].split(" — ")[0]))}</h1>'
             + (f'<p class="updated">{esc(sub)}</p>' if sub else "") + f"\n{body}\n</div>")
 
@@ -522,7 +525,7 @@ def head_for(key: str, lang: str, meta: dict) -> str:
     graph = [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + path_of(k, lang)}
         for i, (k, n) in enumerate(crumbs)]}]
-    if key == "discord-automod":
+    if key in ("discord-automod", "ai-moderation-bot"):
         graph.append({"@type": "Article", "headline": meta.get("h1", meta["title"]), "description": meta["description"],
                       "inLanguage": lang, "url": page, "image": f"{SITE}/assets/og-{lang}.png",
                       "datePublished": meta.get("published", TODAY), "dateModified": last_modified(key, lang),

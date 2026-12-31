@@ -1,0 +1,59 @@
+<!--
+title: Nouveautés d'AI Automod : les mises à jour du bot Discord
+description: Les dernières mises à jour d'AI Automod, le bot de modération IA pour Discord : liste de mots interdits, insultes déguisées, IA gratuite, 23 langues, configuration automatique.
+label: Nouveautés
+h1: Les nouveautés d'AI Automod
+-->
+<p class="lead-doc">AI Automod est mis à jour plusieurs fois par mois. Voici les changements visibles sur ton serveur, du
+plus récent au plus ancien. Version actuelle : <strong>4.81</strong>.</p>
+
+<h2 id="31-decembre">31 décembre 2026</h2>
+<ul>
+  <li><strong>Tes propres mots interdits.</strong> <code>=bl &lt;mot ou phrase&gt;</code> en ajoute un,
+    <code>=wl &lt;mot ou phrase&gt;</code> le retire, <code>=bl list</code> affiche la liste. Jusqu'à 100 entrées par
+    serveur, sur tous les plans. Majuscules, accents, lettres espacées et chiffres à la place des lettres sont reconnus,
+    et un mot n'est jamais cherché à l'intérieur d'un autre.</li>
+  <li><strong>Démarrage plus sûr.</strong> Les réglages des serveurs sont entièrement chargés avant que le bot se connecte
+    à Discord.</li>
+</ul>
+
+<h2 id="21-decembre">21 décembre 2026</h2>
+<ul>
+  <li><strong>Insultes déguisées.</strong> Quand quelqu'un écrit <code>f.u.c.k</code> ou <code>c0nnard</code> pour passer
+    le filtre, l'IA lit aussi la version en clair et la juge plus sévèrement. Le déguisement seul n'est jamais
+    sanctionné.</li>
+  <li><strong>Test plus clair.</strong> <code>/iatest</code> dit maintenant pourquoi l'IA n'a pas répondu : quota épuisé,
+    limite atteinte, ou mauvais nom de modèle avec ta propre clé.</li>
+</ul>
+
+<h2 id="20-decembre">20 décembre 2026</h2>
+<ul>
+  <li><strong>Configuration de base automatique.</strong> Si personne ne lance <code>/setup</code> dans les 48 heures, le
+    bot active lui-même les protections avec un filtre de messages adouci, et le dit une seule fois sur le serveur. Un
+    <code>/setup</code> fait plus tard la remplace.</li>
+  <li><strong>Une vraie pause.</strong> <code>=stop</code> coupe maintenant tout ce qui est automatique, pas seulement la
+    modération des messages. <code>=start</code> remet tout avec les mêmes réglages.</li>
+</ul>
+
+<h2 id="13-decembre">13 et 14 décembre 2026</h2>
+<ul>
+  <li><strong>IA gratuite (bêta).</strong> Les serveurs sans abonnement ont la modération par IA sur une part de leurs
+    messages chaque jour, avec la même deuxième vérification avant toute sanction.</li>
+  <li><strong>Il apprend de ton staff.</strong> Quand le staff pardonne ou confirme une détection, le bot retient le motif
+    et refait moins souvent la même erreur.</li>
+  <li><strong>Commandes plus faciles.</strong> Une commande qui n'existe pas propose maintenant celles que tu cherches
+    peut-être.</li>
+  <li><strong>Vraies mentions de masse.</strong> Le module anti-mentions compte les vrais @everyone et @here.</li>
+</ul>
+
+<h2 id="novembre-2026">Novembre 2026</h2>
+<ul>
+  <li><strong>23 langues.</strong> La détection par règles des insultes, menaces et contenus sexuels couvre maintenant
+    l'espagnol, le portugais, l'italien, l'allemand, le néerlandais, le polonais, le roumain, le grec, le russe, le turc,
+    l'arabe, le persan, l'hindi, l'indonésien, le tagalog, le vietnamien, le thaï, le chinois, le japonais, le coréen et
+    l'hébreu, en plus du français et de l'anglais.</li>
+  <li><strong>Essai Pro de 14 jours</strong> au premier <code>/setup</code> d'un serveur.</li>
+</ul>
+
+<p>Une question ou une idée ? Rejoins le <a href="{{url:support}}">serveur support</a>.</p>
+<p><a class="btn" href="{{url:invite}}">Ajouter AI Automod à Discord — gratuit</a></p>

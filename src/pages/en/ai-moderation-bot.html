@@ -1,0 +1,90 @@
+<!--
+title: AI moderation bots for Discord compared (2026) | AI Automod
+description: Which AI moderation bot for Discord understands jokes, sarcasm and context? AI Automod, Civora, Blify Mod, Modcord and Discord's AutoMod compared: price, free AI, limits.
+label: AI moderation bots compared
+h1: AI moderation bots for Discord: which one to choose?
+published: 2026-12-31
+-->
+<p class="lead-doc">An <strong>AI moderation bot</strong> reads the meaning of a message instead of matching a list of
+banned words: a joke between friends stays, a real attack is removed. Several bots do this on Discord. Here is what
+each one offers, with its price and its limits.</p>
+<p class="tip"><strong>Who writes this:</strong> we make AI Automod, so we are not neutral. The facts about the other
+bots come from their own public top.gg pages, read on December 31, 2026. Check them before choosing: prices change.</p>
+
+<h2 id="short">The short answer</h2>
+<ul>
+  <li><strong>You want AI moderation and full server protection in one free bot</strong> (anti-raid, anti-nuke,
+    anti-scam, sanctions, logs): <a href="{{url:home}}">AI Automod</a>.</li>
+  <li><strong>You want an open source bot you can host yourself</strong>: Modcord.</li>
+  <li><strong>You want to write your own rules in plain language</strong>: Blify Mod or Modcord.</li>
+  <li><strong>You need a message blocked before anyone sees it</strong>: Discord's built-in AutoMod, alone or next to
+    one of these bots.</li>
+</ul>
+
+<h2 id="table">Comparison</h2>
+<table>
+  <thead><tr><th>Bot</th><th>How it judges</th><th>Free plan</th><th>Paid plans</th></tr></thead>
+  <tbody>
+    <tr><td><strong>AI Automod</strong></td><td>Category, severity and tone (joke or serious), then a second AI check
+      before any sanction</td><td>All rule-based moderation, anti-raid, anti-nuke, logs, dashboard, and AI on a share
+      of messages each day</td><td>Pro €2.99, Max €9.99 (dedicated AI) for 30 days, no auto-renewal</td></tr>
+    <tr><td><strong>Civora</strong></td><td>Tone, intent and sarcasm, severity from 1 to 5</td><td>3,000 messages per
+      month</td><td>$14 or $39 per month</td></tr>
+    <tr><td><strong>Blify Mod</strong></td><td>Your server's rules, severity from 1 to 5</td><td>5 custom rules, 3
+      watched channels</td><td>$11.99 or $29.99 per month</td></tr>
+    <tr><td><strong>Modcord</strong></td><td>Your server's rules and recent messages, with per-channel guidelines</td>
+      <td>Everything, open source (GPL-3.0)</td><td>None</td></tr>
+    <tr><td><strong>AutoMod (Discord)</strong></td><td>Keywords and spam filter, no tone</td><td>Everything, built
+      into Discord</td><td>None</td></tr>
+  </tbody>
+</table>
+
+<h2 id="ai-automod">What AI Automod does</h2>
+<ul>
+  <li><strong>It tells a joke from an insult.</strong> “you're so dumb 😂” between friends is not “you don't even have
+    friends, shut up”. Each message gets a category, a severity and a tone.</li>
+  <li><strong>It checks twice.</strong> A second AI rereads the message before any AI sanction. When in doubt, nobody is
+    punished.</li>
+  <li><strong>It keeps working when the AI stops.</strong> If the day's share of free AI is used up, rule-based
+    moderation takes over. The server is never left unprotected.</li>
+  <li><strong>It reads disguised insults.</strong> Spaced letters, digits used as letters and hidden characters are
+    put back in clear text before the message is judged.</li>
+  <li><strong>It protects the whole server.</strong> <a href="{{url:help/protection}}">Anti-raid, anti-nuke,
+    captcha</a>, anti-scam honeypot, <a href="{{url:help/sanctions}}">sanctions with history</a>, logs and a
+    <a href="{{url:help/dashboard}}">web dashboard</a>.</li>
+</ul>
+
+<h2 id="limits">Its limits</h2>
+<ul>
+  <li>AI mode is in <strong>beta</strong>.</li>
+  <li>The free AI reads <strong>a share</strong> of messages each day, not all of them. For all messages: the Max plan
+    or your own AI key.</li>
+  <li>A bad message is deleted <strong>right after</strong> it is posted, not before.</li>
+  <li>Panels and messages are in <strong>English and French</strong> only. Rule-based insult detection covers 23
+    languages.</li>
+</ul>
+
+<h2 id="choose">Four questions to ask before choosing</h2>
+<ol>
+  <li><strong>What happens when the AI quota runs out?</strong> A bot that stops moderating without telling you is worse
+    than a simple word filter.</li>
+  <li><strong>Can a mistake be undone?</strong> Every AI gets things wrong. Look for logs, a reason for each action and a
+    way to cancel it.</li>
+  <li><strong>Where do messages go?</strong> The bot must say which AI provider reads them. For AI Automod, see the
+    <a href="{{url:policy}}">privacy policy</a>.</li>
+  <li><strong>Can you test it without risk?</strong> With AI Automod, <code>/iatest</code> shows what the bot would do
+    with a sentence, without deleting anything.</li>
+</ol>
+
+<h2 id="faq">Common questions</h2>
+<h3>Is there a free AI moderation bot for Discord?</h3>
+<p>Yes. AI Automod has a free plan with no time limit that includes AI on a share of messages each day. Civora and Blify
+Mod also have a free plan with limits, and Modcord is free.</p>
+<h3>Can a Discord bot understand sarcasm?</h3>
+<p>An AI bot can look at tone, context and the message being replied to, which a word filter can't. It still makes
+mistakes, which is why AI Automod runs a second check and lets the server choose its sensitivity.</p>
+<h3>Can I use an AI bot together with Discord's AutoMod?</h3>
+<p>Yes. AutoMod blocks a short list of words before they appear, the AI bot judges the rest. See
+<a href="{{url:discord-automod}}">AI Automod vs Discord AutoMod</a>.</p>
+
+<p><a class="btn" href="{{url:invite}}">Add AI Automod to Discord — free</a></p>

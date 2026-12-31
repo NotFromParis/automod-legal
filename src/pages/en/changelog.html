@@ -1,0 +1,56 @@
+<!--
+title: What's new in AI Automod: Discord bot updates and changelog
+description: The latest updates of AI Automod, the AI moderation bot for Discord: blocked word list, disguised insults, free AI, 23 languages, automatic setup.
+label: What's new
+h1: What's new in AI Automod
+-->
+<p class="lead-doc">AI Automod is updated several times a month. These are the changes you can see on your server, newest
+first. Current version: <strong>4.81</strong>.</p>
+
+<h2 id="december-31">December 31, 2026</h2>
+<ul>
+  <li><strong>Your own blocked words.</strong> <code>=bl &lt;word or phrase&gt;</code> adds an entry,
+    <code>=wl &lt;word or phrase&gt;</code> removes it, <code>=bl list</code> shows the list. Up to 100 entries per
+    server, on every plan. Capital letters, accents, spaced letters and digits used as letters are recognised, and a word
+    is never matched inside another word.</li>
+  <li><strong>Safer startup.</strong> Server settings are fully loaded before the bot connects to Discord.</li>
+</ul>
+
+<h2 id="december-21">December 21, 2026</h2>
+<ul>
+  <li><strong>Disguised insults.</strong> When someone writes <code>f.u.c.k</code> or <code>fuck y0u</code> to dodge the
+    filter, the AI now reads the clear version too and judges it more strictly. The disguise alone is never
+    sanctioned.</li>
+  <li><strong>Clearer test.</strong> <code>/iatest</code> now says why the AI did not answer: quota used up, limit
+    reached, or a wrong model name with your own key.</li>
+</ul>
+
+<h2 id="december-20">December 20, 2026</h2>
+<ul>
+  <li><strong>Automatic basic setup.</strong> If nobody runs <code>/setup</code> within 48 hours, the bot turns on the
+    protections by itself with a softer message filter, and says so once on the server. A later <code>/setup</code>
+    replaces it.</li>
+  <li><strong>A real pause.</strong> <code>=stop</code> now pauses everything automatic, not only message moderation.
+    <code>=start</code> brings it all back with the same settings.</li>
+</ul>
+
+<h2 id="december-13">December 13 and 14, 2026</h2>
+<ul>
+  <li><strong>Free AI (beta).</strong> Servers without a subscription get AI moderation on a share of their messages each
+    day, with the same second check before any sanction.</li>
+  <li><strong>It learns from your staff.</strong> When the staff pardons or confirms a detection, the bot remembers the
+    pattern and makes the same mistake less often.</li>
+  <li><strong>Helpful commands.</strong> A command that doesn't exist now suggests the ones you may be looking for.</li>
+  <li><strong>Real mass mentions.</strong> The anti-mention module counts real @everyone and @here.</li>
+</ul>
+
+<h2 id="november-2026">November 2026</h2>
+<ul>
+  <li><strong>23 languages.</strong> Rule-based detection of insults, threats and sexual content now covers Spanish,
+    Portuguese, Italian, German, Dutch, Polish, Romanian, Greek, Russian, Turkish, Arabic, Persian, Hindi, Indonesian,
+    Tagalog, Vietnamese, Thai, Chinese, Japanese, Korean and Hebrew, on top of English and French.</li>
+  <li><strong>14-day Pro trial</strong> with the first <code>/setup</code> of a server.</li>
+</ul>
+
+<p>A question or an idea? Join the <a href="{{url:support}}">support server</a>.</p>
+<p><a class="btn" href="{{url:invite}}">Add AI Automod to Discord — free</a></p>
