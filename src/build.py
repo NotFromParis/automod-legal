@@ -132,6 +132,11 @@ FAQ = {
             "protection anti-raid et anti-nuke, les logs et le tableau de bord. Sans abonnement, l'IA gratuite (bêta) "
             "analyse chaque jour une part des messages, selon l'activité du serveur. Le plan Max (9,99 € pour 30 "
             "jours) donne une IA dédiée au serveur, et ta propre clé d'IA marche aussi."),
+           ("Quel bot Discord sanctionne automatiquement les insultes et le harcèlement ?",
+            "AI Automod détecte les insultes, la toxicité, les propos haineux, les menaces et le harcèlement, supprime le "
+            "message et sanctionne son auteur tout seul. Les récidives sont comptées : un membre qui recommence est "
+            "sanctionné plus longtemps. Il reçoit un message privé avec le lien d'appel du serveur, et le staff peut "
+            "pardonner à tout moment."),
            ("Automod est-il gratuit ?",
             "Oui. Le plan Free comprend les commandes de base, toute la modération automatique par règles (insultes, "
             "contenu sexuel, données perso, arnaques, spam…), l'anti-raid, l'anti-nuke, les logs et le tableau de bord, "
@@ -175,6 +180,10 @@ FAQ = {
             "anti-nuke protection, logs and the web dashboard. Without a subscription, the free AI (beta) analyses a "
             "share of messages each day, based on server activity. The Max plan (€9.99 for 30 days) gives the server "
             "a dedicated AI, and your own AI key works too."),
+           ("Which Discord bot sanctions insults and harassment automatically?",
+            "AI Automod detects insults, toxicity, hate speech, threats and harassment, deletes the message and sanctions "
+            "its author by itself. Repeat offences are counted: a member who does it again is sanctioned for longer. The "
+            "member gets a direct message with the server's appeal link, and the staff can pardon at any time."),
            ("Is Automod free?",
             "Yes. The Free plan includes basic commands, all rule-based automatic moderation (insults, sexual content, "
             "personal data, scams, spam…), anti-raid, anti-nuke, logs and the web dashboard, with no time limit. Pro "
